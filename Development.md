@@ -14,11 +14,11 @@ The best reference for the RFB protocol is the [community protocol specification
 
 Various information and studies on the protocol that we've collected through the years:
 
-  * [DesktopSize survey](Development/DesktopSize) - Investigation on how different VNC implementations handle the DesktopSize/NewFBSize extension. 
-  * [VNC latency considerations](Development/Latency) - Information about RFB's sensitivity to latency and ideas for improving it. 
+  * [DesktopSize survey](DesktopSize) - Investigation on how different VNC implementations handle the DesktopSize/NewFBSize extension. 
+  * [VNC latency considerations](Latency) - Information about RFB's sensitivity to latency and ideas for improving it. 
 
 ## Todo
 
 More complex development items that don't really fit into a bug tracker entry. 
 
-  * [SetDesktopSize cleanup](Development/SetDesktopSize_Cleanup)
+  * [SetDesktopSize cleanup](SetDesktopSize_Cleanup)
