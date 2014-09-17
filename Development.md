@@ -17,6 +17,10 @@ Various information and studies on the protocol that we've collected through the
   * [DesktopSize survey](DesktopSize) - Investigation on how different VNC implementations handle the DesktopSize/NewFBSize extension. 
   * [VNC latency considerations](Latency) - Information about RFB's sensitivity to latency and ideas for improving it. 
 
+## Making a Release
+
+We have a guide for making a release on a [separate page](Making a Release).
+
 ## Todo
 
 More complex development items that don't really fit into a bug tracker entry. 
