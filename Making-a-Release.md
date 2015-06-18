@@ -13,7 +13,7 @@ Quick guide to how we make releases. First we need to prepare a release branch:
  1. Update the version number in these files:
     - `CMakeLists.txt`
     - `java/CMakeLists.txt`
-    - `unix/xserver/hw/vnc/xvnc.cc`
+    - `unix/xserver/hw/vnc/xvnc.c`
 
     If the release is 1.2.0 then the master branch should have 1.3.80 as the version number.
 
@@ -41,7 +41,7 @@ The next steps are the same for the first release on a branch, and any subsequen
  1. Update the version number in these files:
     - `CMakeLists.txt`
     - `java/CMakeLists.txt`
-    - `unix/xserver/hw/vnc/xvnc.cc`
+    - `unix/xserver/hw/vnc/xvnc.c`
 
  1. Commit the version change:
     ```sh
