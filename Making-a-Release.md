@@ -1,5 +1,11 @@
 Quick guide to how we make releases. First we need to prepare a release branch:
 
+ 1. Update the translation template file:
+    ```sh
+    $ make translations_update
+    $ git commit -m "Update translation template file" po/tigervnc.pot
+    ```
+
  1. Create the release branch:
     ```sh
     $ git branch 1.2-branch master
