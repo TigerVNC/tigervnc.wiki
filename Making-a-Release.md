@@ -71,6 +71,11 @@ The next steps are the same for the first release on a branch, and any subsequen
 
  1. Create a build (only Brian can do this right now)
 
+ 1. Update the HTML version of the man pages on the main web page. You can generate them using groff:
+    ```sh
+    $ groff -mandoc -Thtml -P-l Xvnc.man > Xvnc.html
+    ```
+
  1. Create a release entry on bintray.com. Use `stable` for final releases and `unstable` for betas.
 
  1. Fill out the GitHub release using this template as a base:
