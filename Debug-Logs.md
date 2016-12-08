@@ -42,7 +42,7 @@ Add the arguments `-Log *:file:100` and you'll get a log file as `C:\temp\vncvie
 
 ## Server
 
-Add the arguments `-Log *:file:100` and you'll get a log file as `C:\temp\WinVNC4.log`. Note that you have to create `c:\temp` before you start the viewer.
+Add the arguments `-Log *:file:100` and you'll get a log file as `C:\temp\WinVNC4.log`. Note that you have to create `c:\temp` before you start the server.
 
 You can also add the arguments `-Log *:EventLog:100` and you'll get the log messages in Windows normal Event Viewer.
 
