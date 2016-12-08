@@ -48,4 +48,10 @@ You can also add the arguments `-Log *:EventLog:100` and you'll get the log mess
 
 # OS X
 
-FIXME
+The easiest way is to redirect logging to the file `/tmp/vncviewer.log` using:
+
+    $ open -a "TigerVNC Viewer 1.7.0" --args -Log *:file:100
+
+If TigerVNC is not installed in Applications then you need to specify the path to the app bundle:
+
+    $ open "/some/path/TigerVNC Viewer 1.7.0.app" --args -Log *:file:100
