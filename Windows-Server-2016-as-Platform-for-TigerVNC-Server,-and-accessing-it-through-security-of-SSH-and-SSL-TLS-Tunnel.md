@@ -32,7 +32,7 @@ Only see Table of contents that only links further down on the same long Html pa
 
 Text Text Text.
 
-### Installing TigerVNC Server on your Windows Server 2016
+## Installing TigerVNC Server on your Windows Server 2016
 
 Text Text Text.
 
