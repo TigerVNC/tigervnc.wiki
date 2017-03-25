@@ -1,6 +1,7 @@
 
 [Pros and Cons with SSH and SSL/TLS Tunneling](https://github.com/TigerVNC/tigervnc/wiki/Windows-Server-2016-as-Platform-for-TigerVNC-Server,-and-accessing-it-through-security-of-SSH-and-SSL-TLS-Tunnel#accessing-your-tigervnc-server-from-tigervnc-java-client-works-from-various-platforms-and-ssh-function-build-in)
-
+[Installing SSH Server on Windows Server 2016](https://github.com/TigerVNC/tigervnc/wiki/Windows-Server-2016-as-Platform-for-TigerVNC-Server,-and-accessing-it-through-security-of-SSH-and-SSL-TLS-Tunnel#installing-ssh-server-on-windows-server-2016)
+[Installing TigerVNC Server on your Windows Server 2016](https://github.com/TigerVNC/tigervnc/wiki/Windows-Server-2016-as-Platform-for-TigerVNC-Server,-and-accessing-it-through-security-of-SSH-and-SSL-TLS-Tunnel#installing-tigervnc-server-on-your-windows-server-2016)
 ***
 
 # Pros and Cons with SSH and SSL/TLS Tunneling
