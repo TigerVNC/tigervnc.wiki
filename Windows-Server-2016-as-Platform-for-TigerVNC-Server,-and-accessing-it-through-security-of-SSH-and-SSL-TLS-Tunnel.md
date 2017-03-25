@@ -13,6 +13,8 @@ So ...
 
 How do i create Sub pages - where I want to put the content ? 
 
+And then will that show as a sub Branch/ TRee in the right Navigation ?
+
 This just turn into one long Html page/ Entry.
 
 Only see Table of contents that only links further down on the same long Html page
