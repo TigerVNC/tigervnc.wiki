@@ -1,4 +1,6 @@
-Quick guide to how we make releases. First we need to prepare a release branch:
+Quick guide to how we make releases.
+
+# Creating a new branch
 
  1. Update the translation template file:
     ```sh
@@ -21,11 +23,11 @@ Quick guide to how we make releases. First we need to prepare a release branch:
     - `java/CMakeLists.txt`
     - `unix/xserver/hw/vnc/xvnc.c`
 
-    If the release is 1.2.0 then the master branch should have 1.3.80 as the version number.
+    If the release is 1.2.0 then the master branch should have 1.2.80 as the version number.
 
  1. Commit the version change:
     ```sh
-    $ git commit -m "Change development version to 1.3.80" \
+    $ git commit -m "Change development version to 1.2.80" \
     CMakeLists.txt java/CMakeLists.txt unix/xserver/hw/vnc/xvnc.c
     ```
 
@@ -38,7 +40,7 @@ Quick guide to how we make releases. First we need to prepare a release branch:
     $ git push git@github.com:TigerVNC/tigervnc.git master
     ```
 
-The next steps are the same for the first release on a branch, and any subsequent bug fix releases:
+# Beta
 
  1. Check out the release branch:
     ```sh
@@ -52,36 +54,31 @@ The next steps are the same for the first release on a branch, and any subsequen
 
  1. Commit the version change:
     ```sh
-    $ git commit -m "TigerVNC 1.2.3" \
+    $ git commit -m "TigerVNC 1.1.90 (1.2.0 beta)" \
     CMakeLists.txt java/CMakeLists.txt unix/xserver/hw/vnc/xvnc.c
     ```
 
- 1. Tag the release:
+ 1. Tag the beta:
     ```sh
-    $ git tag -a -m "TigerVNC 1.2.3" v1.2.3 1.2-branch
+    $ git tag -a -m "TigerVNC 1.1.90 (1.2.0 beta)" v1.1.90 1.2-branch
     ```
 
  1. Push everything to GitHub:
     ```sh
-    $ git push --dry-run git@github.com:TigerVNC/tigervnc.git v1.2.3 1.2-branch
+    $ git push --dry-run git@github.com:TigerVNC/tigervnc.git v1.1.90 1.2-branch
     
     (check that everything looks sane)
     
-    $ git push git@github.com:TigerVNC/tigervnc.git v1.2.3 1.2-branch
+    $ git push git@github.com:TigerVNC/tigervnc.git v1.1.90 1.2-branch
     ```
 
  1. Create a build (only Brian can do this right now)
 
- 1. Update the HTML version of the man pages on the main web page. You can generate them using groff:
-    ```sh
-    $ groff -mandoc -Thtml -P-l Xvnc.man > Xvnc.html
-    ```
-
- 1. Create a release entry on bintray.com. Use `stable` for final releases and `unstable` for betas.
+ 1. Create a release entry on bintray.com. Use the `beta` folder.
 
  1. Fill out the GitHub release using this template as a base:
     ```markdown
-    TigerVNC 1.2.3 is now available. Lots of changes have been made since
+    A beta of TigerVNC 1.2.0 is now available. Lots of changes have been made since
     the last release, but the highlights are:
 
       - Something
@@ -90,11 +87,31 @@ The next steps are the same for the first release on a branch, and any subsequen
 
     Binaries are available from bintray:
 
-    https://bintray.com/tigervnc/stable/tigervnc/1.2.3
+    https://bintray.com/tigervnc/beta/tigervnc/1.2beta
 
     Regards
     The TigerVNC Developers
     ```
 
- 1. Use the same template as above and send an annoucement to the
-    `tigervnc-announce` mailing list.
+ 1. Use the same template as above and send an annoucement to the `tigervnc-announce` mailing list.
+
+ 1. Inform the translation project that a new release needs translation.
+
+# Proper release
+
+This follows the same steps as the beta, except for these changes:
+
+ * Don't inform the translation project about the new release.
+
+ * Use the simple "TigerVNC 1.2.0" as the version commit and tag message.
+
+ * Update the HTML version of the man pages on the main web page. You can generate them using groff:
+    ```sh
+    $ groff -mandoc -Thtml -P-l Xvnc.man > Xvnc.html
+    ```
+
+ * Use the `stable` folder on bintray.com.
+
+# Bug fix releases
+
+Do exactly the same as the initial release.
