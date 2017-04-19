@@ -25,7 +25,8 @@ Quick guide to how we make releases. First we need to prepare a release branch:
 
  1. Commit the version change:
     ```sh
-    $ git commit CMakeLists.txt java/CMakeLists.txt unix/xserver/hw/vnc/xvnc.cc
+    $ git commit -m "Change development version to 1.3.80" \
+    CMakeLists.txt java/CMakeLists.txt unix/xserver/hw/vnc/xvnc.c
     ```
 
  1. Push the master branch to GitHub:
@@ -52,7 +53,7 @@ The next steps are the same for the first release on a branch, and any subsequen
  1. Commit the version change:
     ```sh
     $ git commit -m "TigerVNC 1.2.3" \
-    CMakeLists.txt java/CMakeLists.txt unix/xserver/hw/vnc/xvnc.cc
+    CMakeLists.txt java/CMakeLists.txt unix/xserver/hw/vnc/xvnc.c
     ```
 
  1. Tag the release:
