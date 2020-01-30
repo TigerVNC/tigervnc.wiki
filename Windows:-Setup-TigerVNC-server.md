@@ -1,0 +1,43 @@
+## Private network
+Before installing TigerVNC server, check you are on a private network at home (not a public network). Then check that your computer knows that you are on a private network (steps below). 
+ 1. In the task bar (bottom right), right click on the Network icon and choose **Open Network & Internet settings**
+ 2. If it says "Private network" under your connection, skip to "Install and setup TigerVNC server." If it says "Public Network" continue.
+ 3. Choose **Change connection properties**
+ 4. Choose **Private**
+ 5. Close settings. 
+
+## Install and setup TigerVNC server
+ 1. Download and install TigerVNC server using the default settings.
+ 2. Restart your computer.
+ 3. In the task bar (bottom right), choose the up arrow to show more task icons, then right click on the TigerVNC icon and choose **Options**
+ 4. Under Authentication choose **Configure** and type your 
+
+## Firewall setup
+The following instructions are for Windows built-in firewall. Adapt if you are using a 3rd-party firewall.
+ 1. From the **Start menu** type and choose **Firewall and network protection**
+ 2. Choose **Allow an app through firewall**
+ 3. Choose **Change settings**
+ 4. Choose **Add an app**
+ 5. Choose **Browse...**
+ 6. Browse to `C:\Program Files\TigerVNC\winvnc4.exe`
+ 7. Choose **Add**
+ 8. Chooseo **OK**
+ 
+## Connecting
+ 1. Open the TigerVNC viewer on another computer (we'll call this the "remote computer")
+ 2. Type in the name or IP address of the computer you want to connect to, then choose **Connect**
+ 3. Type in the password you setup for the server. Then choose **OK**
+
+## Troubleshooting
+If you get a "Can't establish connection" error. Here are a few steps to try to locate the problem. 
+
+ 1. Open TigerVNC's viewer on the same computer and connect to "localhost". This checks the VNC server is working on your computer. If you get the same error, review the "Install and setup TigerVNC server" section above. 
+ 2. Open TigerVNC's viewer on the same computer and connect to your IP address on the network. This checks the firewall on the server computer is not an issue. If you get the same error on this step review the "Firewall setup" section above. 
+ 4. On the remote computer enter the IP address/computer name. Using TigerVNC's viewer on the remote computer is recommended. If you use another viewer, here's some setting to check:
+   * Protocol: **VNC** (Virtual Network Computing)
+   * Server: (name/IP address of computer on your local network)
+   * Username: (leave blank)
+   * Password: (password you set up on the server, or leave blank if you want it to ask you every time).
+
+## Making the connection secure
+[TO DO]
