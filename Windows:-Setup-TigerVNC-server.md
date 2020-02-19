@@ -51,9 +51,6 @@ Certificates allow three important security functions.
 "X.509" is a standard type of certificate commonly used for websites. However, they are also useful for securing TigerVNC.
 
 ### Create a certificate
-Follow the steps for your operating system.
-
-#### Windows
 Unfortunately TigerVNC doesn't understand [Windows-style certificates](https://docs.microsoft.com/en-us/powershell/module/pkiclient/new-selfsignedcertificate?view=win10-ps) saved in the Windows certificate store or that end with the file extension `.pfx`. However, you can download OpenSSL to do the job. 
 
 On the computer with the TigerVNC server:
