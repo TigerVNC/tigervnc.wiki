@@ -40,8 +40,6 @@ If you get a "Can't establish connection" error. Here are a few steps to try to 
    * Password: (password you set up on the server, or leave blank if you want it to ask you every time).
 
 ## Making the connection secure
-
-## Making the connection secure
 ### What is a X.509 certificate?
 Certificates allow three important security functions.
  * Certificates prove your identity.
