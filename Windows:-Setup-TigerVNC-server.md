@@ -61,10 +61,10 @@ On the computer with the TigerVNC server:
  4. Uncompress the zip file.
  5. Go to the uncompress folder and double click **openssl.exe**.
  6. If you have Windows Defender SmartScreen, you may have to choose **More info** > **Run anyway**.
- 7. Type the following (replace "192.168.1.5" with the local IP address you found in step 1 above)
-    `req -x509 -newkey rsa -days 365 -nodes -config openssl.cnf -keyout vnc-server-private.pem -out vnc-server.pem -subj '/CN=192.168.1.5'`
+ 7. Type the following (replace both instances of "192.168.1.5" with the local IP address you found in step 1 above)
+    `req -x509 -newkey rsa -days 365 -nodes -config openssl.cnf -keyout vnc-server-private.pem -out vnc-server.pem -subj '/CN=192.168.1.5' -addext "subjectAltName=IP:192.168.1.5"`
 
-Note: The private key should remain private to your computer. If you have syncing services (such as OneDrive, Dropbox, etc.), consider moving "vnc-server-private.pem" to a location that isn't synced or backed up. If you ever loose the private key, just create a new certificate and private key. 
+Note: The private key should remain private to your computer. If you have syncing services (such as OneDrive, Dropbox, etc.), consider moving "vnc-server-private.pem" to a location that isn't synced or backed up. If you ever loose the private key, just create a new certificate and private key. The certificate you created expires in 365 days, so a year from now, you'll need to create a new certificate.
 
 ### Use the certificate with TigerVNC
 On the computer with TigerVNC server:
@@ -81,10 +81,9 @@ On the remote (client) computer:
  2. Type in the name or IP address of the computer you want to connect to.
  3. Choose **Options...**
  4. Choose the **Security** tab
- 5. Under **Path to X509 CA certificate** type the name of the your public key file you just copied (e.g. "vnc-server.pem"). If you are on Windows, this file needs to be located in the same folder as the viewer. Note: If you really want it in a different folder, you can use Linux-style path names, except the path name can't include spaces (and quotes around the path name don't work either). 
- 6. Choose **Yes** if it complains about a hostname mismatch. 
- 7. Type the password and choose **OK**
- 8. On the computer with TigerVNC server you may have to choose **Accept** within 10 seconds. You can change this setting if needed.
+ 5. Under **Path to X509 CA certificate** type the name of the your public key file you just copied (e.g. "vnc-server.pem"). If you are on Windows, this file needs to be located in the same folder as the viewer. Note: If you really want it in a different folder, you can use Linux-style path names, except the path name can't include spaces (and quotes around the path name don't work either).
+ 6. Type the password and choose **OK**
+ 7. On the computer with TigerVNC server you may have to choose **Accept** within 10 seconds. You can change this setting if needed.
  
 ### Why not use an external Certificate Authority (like Let's Encrypt)?
 External Certificate Authorities issue certificates for public domain names but not local network IP addresses.
