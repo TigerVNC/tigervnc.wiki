@@ -43,47 +43,4 @@ If you get a "Can't establish connection" error. Here are a few steps to try to 
     * Password: (password you set up on the server, or leave blank if you want it to ask you every time).
 
 ## Making the connection secure
-### What is a X.509 certificate?
-Certificates allow three important security functions.
- * Certificates prove your identity.
- * Certificates prove the identity of the computer you are viewing (the one with the TigerVNC server).
- * Certificates keep private the contents of the communication between you and the remote computer. 
-
-"X.509" is a standard type of certificate commonly used for websites. However, they are also useful for securing TigerVNC.
-
-### Create a certificate
-Unfortunately TigerVNC doesn't understand [Windows-style certificates](https://docs.microsoft.com/en-us/powershell/module/pkiclient/new-selfsignedcertificate?view=win10-ps) saved in the Windows certificate store or that end with the file extension `.pfx`. However, you can download OpenSSL to do the job. 
-
-On the computer with the TigerVNC server:
- 1. Find out the local IP address of the computer running the TigerVNC server. See [LifeHacker's instructions](https://lifehacker.com/how-to-find-your-local-and-external-ip-address-5833108) or depending on your browser [this webpage may be able to tell you](https://www.whatismybrowser.com/detect/what-is-my-local-ip-address).
- 2. Visit https://bintray.com/vszakats/generic/openssl (Of the binaries [suggested by OpenSSL](https://wiki.openssl.org/index.php/Binaries), this is the simplest to run.)
- 3. Choose the latest .zip download that matches your computer system (probably the one ending "win64-mingw.zip") 
- 4. Uncompress the zip file.
- 5. Go to the uncompress folder and double click **openssl.exe**.
- 6. If you have Windows Defender SmartScreen, you may have to choose **More info** > **Run anyway**.
- 7. Type the following (replace both instances of "192.168.1.5" with the local IP address you found in step 1 above)
-    `req -x509 -newkey rsa -days 365 -nodes -config openssl.cnf -keyout vnc-server-private.pem -out vnc-server.pem -subj '/CN=192.168.1.5' -addext "subjectAltName=IP:192.168.1.5"`
-
-Note: The private key should remain private to your computer. If you have syncing services (such as OneDrive, Dropbox, etc.), consider moving "vnc-server-private.pem" to a location that isn't synced or backed up. If you ever loose the private key, just create a new certificate and private key. The certificate you created expires in 365 days, so a year from now, you'll need to create a new certificate.
-
-### Use the certificate with TigerVNC
-On the computer with TigerVNC server:
- 1. Right click the TigerVNC icon in the system tray (bottom right). 
- 2. Choose **Options**
- 3. Under "Session encryption" choose **TLS with X.509 certificates**
- 4. Choose **Load X.509 Certificate**. Browse to the public key file you saved above ("vnc-server.pem").
- 5. Choose **Load X.509 Certificate key**. Browse to the private key file you saved above ("vnc-server-private.pem"). 
- 6. Choose **Apply**
- 7. Copy the public key file ("vnc-server.pem") to your remote computer. Save it in the same folder as the TigerVNC viewer. This avoids some problems with the TigerVNC viewer on Windows. 
-
-On the remote (client) computer: 
- 1. Open the TigerVNC viewer
- 2. Type in the name or IP address of the computer you want to connect to.
- 3. Choose **Options...**
- 4. Choose the **Security** tab
- 5. Under **Path to X509 CA certificate** type the name of the your public key file you just copied (e.g. "vnc-server.pem"). If you are on Windows, this file needs to be located in the same folder as the viewer. Note: If you really want it in a different folder, you can use Linux-style path names, except the path name can't include spaces (and quotes around the path name don't work either).
- 6. Type the password and choose **OK**
- 7. On the computer with TigerVNC server you may have to choose **Accept** within 10 seconds. You can change this setting if needed.
- 
-### Why not use an external Certificate Authority (like Let's Encrypt)?
-External Certificate Authorities issue certificates for public domain names but not local network IP addresses.
+Next, see [[Secure your connection]].
