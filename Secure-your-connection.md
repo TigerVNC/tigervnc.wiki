@@ -39,7 +39,7 @@ The certificate you created expires in 365 days, so a year from now, you'll need
 ### Use the certificate with TigerVNC
 On the computer with TigerVNC server:
  1. Right click the TigerVNC icon in the system tray (bottom right in Windows) and choose **Options**
- 3. Under "Session encryption" choose **TLS with X.509 certificates**
+ 3. Under "Session encryption" choose **TLS with X.509 certificates**, and uncheck **None** and **Anonymous TLS**.
  4. Choose **Load X.509 Certificate**. Browse to the public key file you saved above ("vnc-server.pem").
  5. Choose **Load X.509 Certificate key**. Browse to the private key file you saved above ("vnc-server-private.pem"). 
  6. Choose **Apply**
