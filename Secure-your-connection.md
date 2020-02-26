@@ -1,8 +1,7 @@
 ### What is a X.509 certificate?
 "X.509" is a standard type of certificate commonly used for websites. However, they are also useful for securing TigerVNC.
 
-Certificates allow three important security functions.
- * Certificates prove your identity.
+Certificates allow two important security functions.
  * Certificates prove the identity of the computer you are viewing (the one with the TigerVNC server).
  * Certificates keep private the contents of the communication between you and the remote computer. 
 
