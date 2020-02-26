@@ -6,7 +6,7 @@ Certificates allow two important security functions.
  * Certificates keep private the contents of the communication between you and the remote computer. 
 
 ### Create a certificate
-Creating a certificate differs a little depending on whether you are on Windows, Linux or Mac. Jump to the heading that matches your system. 
+Creating a certificate differs a little depending on whether you are on Windows or Linux. Jump to the heading that matches your system. 
 
 #### Windows
 Unfortunately TigerVNC doesn't understand [Windows-style certificates](https://docs.microsoft.com/en-us/powershell/module/pkiclient/new-selfsignedcertificate?view=win10-ps) saved in the Windows certificate store or that end with the file extension `.pfx`. However, you can download OpenSSL to do the job. 
