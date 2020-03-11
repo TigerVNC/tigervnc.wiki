@@ -12,7 +12,7 @@ Creating a certificate differs a little depending on whether you are on Windows 
 Unfortunately TigerVNC doesn't understand [Windows-style certificates](https://docs.microsoft.com/en-us/powershell/module/pkiclient/new-selfsignedcertificate?view=win10-ps) saved in the Windows certificate store or that end with the file extension `.pfx`. However, you can download OpenSSL to do the job. 
 
 On the computer with the TigerVNC server:
- 1. Find out the local IP address of the computer running the TigerVNC server. See [LifeHacker's instructions](https://lifehacker.com/how-to-find-your-local-and-external-ip-address-5833108) or depending on your browser [this webpage may be able to tell you](https://www.whatismybrowser.com/detect/what-is-my-local-ip-address).
+ 1. Find out the local IP address of the computer running the TigerVNC server. See [LifeHacker's instructions](https://lifehacker.com/how-to-find-your-local-and-external-ip-address-5833108).
  2. Visit https://bintray.com/vszakats/generic/openssl (Of the binaries [suggested by OpenSSL](https://wiki.openssl.org/index.php/Binaries), this is the simplest to run.)
  3. Choose the latest .zip download that matches your computer system (probably the one ending "win64-mingw.zip") 
  4. Uncompress the zip file.
@@ -22,7 +22,7 @@ On the computer with the TigerVNC server:
     `req -x509 -newkey rsa -days 365 -nodes -config openssl.cnf -keyout vnc-server-private.pem -out vnc-server.pem -subj '/CN=192.168.1.5' -addext "subjectAltName=IP:192.168.1.5"`
 
 #### Linux
- 1. Find out the local IP address of the computer running the TigerVNC server. See [Stackoverflow instructions](https://stackoverflow.com/questions/13322485/how-to-get-the-primary-ip-address-of-the-local-machine-on-linux-and-os-x#13322549) or depending on your browser [this webpage may be able to tell you](https://www.whatismybrowser.com/detect/what-is-my-local-ip-address).
+ 1. Find out the local IP address of the computer running the TigerVNC server. See [Stackoverflow instructions](https://stackoverflow.com/questions/13322485/how-to-get-the-primary-ip-address-of-the-local-machine-on-linux-and-os-x#13322549).
  2. Open **Terminal** (if you haven't already)
  3. Install OpenSSL
     * On RedHat/CentOS/Fedora, type: `sudo yum install openssl`
