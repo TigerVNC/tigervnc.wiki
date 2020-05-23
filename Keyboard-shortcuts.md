@@ -1,4 +1,9 @@
-f8 provides access to a menu.
+### Menu 
+F8 provides access to a menu.
+### Fullscreen
+F8 => SHIFT + V
+### Options
+F8 => O
 
 ## macOS
 Several keyboard modifiers are adjusted per https://groups.google.com/forum/#!topic/tigervnc-users/Ixn62_ZsRGI:
