@@ -53,3 +53,12 @@ Add the path to your MinGW 64-bit path.
 Create the installer.
 
 `mingw32-make.exe installer`
+
+## Note for compatibility with Windows 7
+
+Apparently the windows kernel32.dll exports a reference to CreateProcessAsUserA in Windows 10 but not in Windows 7.  The libkernel32.a for newer versions of crt-git contain that export.  That causes a runtime error in Windows 7.  Version 6 does not have that reference so it properly links to advapi32.dll for Windows 7.
+
+If you want a binary that is compatible with Windows 7, download mingw-w64-x86_64-crt-git-6.0.0.5225.fb06a4bf-1-any.pkg.tar.xz from http://repo.msys2.org/mingw/x86_64/ and then install it with the following command:
+
+`pacman -U mingw-w64-x86_64-crt-git-6.0.0.5225.fb06a4bf-1-any.pkg.tar.xz`
+
