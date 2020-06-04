@@ -24,7 +24,7 @@ MSYS2 is a self proclaimed "software distro and building platform for Windows". 
 
 ## Patch TigerVNC
 
-*TO DO*
+*Pull request in process.  See pull request #1039 (https://github.com/TigerVNC/tigervnc/pull/1039)*
 
 ## Create a build directory in the tigervnc repo
 
