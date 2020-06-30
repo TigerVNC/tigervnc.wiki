@@ -129,6 +129,8 @@ index 58501488..67dfb36e 100644
 2.27.0.windows.1
 ```
 
+Create a file called apply.patch in the tigervnc repository folder you cloned.  Add the above patch contents to that file.  Run `git am apply.patch` in your git repository.
+
 ## Create a build directory in the tigervnc repo
 
 Start MSYS2-MinGW 64 bit
