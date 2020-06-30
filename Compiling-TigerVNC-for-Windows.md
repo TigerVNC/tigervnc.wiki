@@ -35,18 +35,18 @@ MSYS2 is a self proclaimed "software distro and building platform for Windows". 
 Patch for including dll's in the installer:
 
 ```
-From 65a09ba84ed84cc96cb946681ae94233b358d6f9 Mon Sep 17 00:00:00 2001
+From dc51216a0ffb3b044ab24966dec5212d49e17a4e Mon Sep 17 00:00:00 2001
 From: Danny Park <danny.park@outlook.com>
 Date: Tue, 9 Jun 2020 13:37:30 -0400
 Subject: [PATCH] Include required dll's in the installer.
 
 ---
- cmake/BuildPackages.cmake |  3 +++
- release/tigervnc.iss.in   | 28 ++++++++++++++++++++++++++++
- 2 files changed, 31 insertions(+)
+ cmake/BuildPackages.cmake |  7 +++++++
+ release/tigervnc.iss.in   | 36 ++++++++++++++++++++++++++++++++----
+ 2 files changed, 39 insertions(+), 4 deletions(-)
 
 diff --git a/cmake/BuildPackages.cmake b/cmake/BuildPackages.cmake
-index 1f251929..511ab49c 100644
+index 1f251929..9923e12d 100644
 --- a/cmake/BuildPackages.cmake
 +++ b/cmake/BuildPackages.cmake
 @@ -8,6 +8,9 @@
@@ -59,16 +59,27 @@ index 1f251929..511ab49c 100644
  if(CMAKE_SIZEOF_VOID_P MATCHES 8)
    set(INST_NAME ${CMAKE_PROJECT_NAME}64-${VERSION})
    set(INST_DEFS -DWIN64)
+@@ -25,6 +28,10 @@ if(BUILD_WINVNC)
+   set(INST_DEPS ${INST_DEPS} winvnc4 wm_hooks vncconfig)
+ endif()
+ 
++if(ENABLE_GNUTLS)
++  set(INST_DEFS ${INST_DEFS} -DENABLE_GNUTLS)
++endif()
++
+ configure_file(release/tigervnc.iss.in release/tigervnc.iss)
+ 
+ add_custom_target(installer
 diff --git a/release/tigervnc.iss.in b/release/tigervnc.iss.in
-index 58501488..9bd251b2 100644
+index 58501488..67dfb36e 100644
 --- a/release/tigervnc.iss.in
 +++ b/release/tigervnc.iss.in
-@@ -24,6 +24,34 @@ LicenseFile=@CMAKE_SOURCE_DIR@\LICENCE.txt
+@@ -24,10 +24,38 @@ LicenseFile=@CMAKE_SOURCE_DIR@\LICENCE.txt
  Name: "{sys}\config\systemprofile\Desktop"
  
  [Files]
 +#ifndef BUILD_STATIC
-+Source: "@WIN_DLL_PATH@/libintl-8.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace; 
++Source: "@WIN_DLL_PATH@/libintl-8.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace;
 +Source: "@WIN_DLL_PATH@/libiconv-2.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace;
 +Source: "@WIN_DLL_PATH@/mgwfltknox-1.3.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace;
 +Source: "@WIN_DLL_PATH@/zlib1.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace;
@@ -78,29 +89,44 @@ index 58501488..9bd251b2 100644
 +Source: "@WIN_DLL_PATH@/libwinpthread-1.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace;
 +Source: "@WIN_DLL_PATH@/libpixman-1-0.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace;
 +#ifdef ENABLE_GNUTLS
-+Source: "@WIN_DLL_PATH@/libffi-7.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace; 
-+Source: "@WIN_DLL_PATH@/libgmp-10.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace; 
-+Source: "@WIN_DLL_PATH@/libgnutls-30.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace; 
-+Source: "@WIN_DLL_PATH@/libhogweed-6.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace;  
-+Source: "@WIN_DLL_PATH@/libidn2-0.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace; 
-+Source: "@WIN_DLL_PATH@/libnettle-8.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace; 
-+Source: "@WIN_DLL_PATH@/libp11-kit-0.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace; 
-+Source: "@WIN_DLL_PATH@/libtasn1-6.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace; 
++Source: "@WIN_DLL_PATH@/libffi-7.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace;
++Source: "@WIN_DLL_PATH@/libgmp-10.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace;
++Source: "@WIN_DLL_PATH@/libgnutls-30.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace;
++Source: "@WIN_DLL_PATH@/libhogweed-6.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace;
++Source: "@WIN_DLL_PATH@/libidn2-0.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace;
++Source: "@WIN_DLL_PATH@/libnettle-8.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace;
++Source: "@WIN_DLL_PATH@/libp11-kit-0.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace;
++Source: "@WIN_DLL_PATH@/libtasn1-6.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace;
 +Source: "@WIN_DLL_PATH@/libunistring-2.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace;
 +#endif
 +#else
 +Source: "@WIN_DLL_PATH@/libffi-7.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace;
-+Source: "@WIN_DLL_PATH@/libp11-kit-0.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace; 
++Source: "@WIN_DLL_PATH@/libp11-kit-0.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace;
 +Source: "@WIN_DLL_PATH@/libunistring-2.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace;
-+Source: "@WIN_DLL_PATH@/libintl-8.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace; 
++Source: "@WIN_DLL_PATH@/libintl-8.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace;
 +Source: "@WIN_DLL_PATH@/libiconv-2.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace;
 +#endif
  #ifdef BUILD_WINVNC
- Source: "@CMAKE_CURRENT_BINARY_DIR@\win\winvnc\winvnc4.exe"; DestDir: "{app}"; Flags: ignoreversion restartreplace; 
- Source: "@CMAKE_CURRENT_BINARY_DIR@\win\wm_hooks\wm_hooks.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace; 
+-Source: "@CMAKE_CURRENT_BINARY_DIR@\win\winvnc\winvnc4.exe"; DestDir: "{app}"; Flags: ignoreversion restartreplace; 
+-Source: "@CMAKE_CURRENT_BINARY_DIR@\win\wm_hooks\wm_hooks.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace; 
+-Source: "@CMAKE_CURRENT_BINARY_DIR@\win\vncconfig\vncconfig.exe"; DestDir: "{app}"; Flags: ignoreversion restartreplace; 
++Source: "@CMAKE_CURRENT_BINARY_DIR@\win\winvnc\winvnc4.exe"; DestDir: "{app}"; Flags: ignoreversion restartreplace;
++Source: "@CMAKE_CURRENT_BINARY_DIR@\win\wm_hooks\wm_hooks.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace;
++Source: "@CMAKE_CURRENT_BINARY_DIR@\win\vncconfig\vncconfig.exe"; DestDir: "{app}"; Flags: ignoreversion restartreplace;
+ #endif
+ Source: "@CMAKE_CURRENT_BINARY_DIR@\vncviewer\vncviewer.exe"; DestDir: "{app}"; Flags: ignoreversion restartreplace; 
+ Source: "@CMAKE_SOURCE_DIR@\README.rst"; DestDir: "{app}"; Flags: ignoreversion
+@@ -54,7 +82,7 @@ Name: "{group}\Uninstall TigerVNC"; FileName: "{uninstallexe}"; WorkingDir: "{ap
+ 
+ #ifdef BUILD_WINVNC
+ [Tasks]
+-Name: installservice; Description: "&Register new TigerVNC Server as a system service"; GroupDescription: "Server configuration:"; 
++Name: installservice; Description: "&Register new TigerVNC Server as a system service"; GroupDescription: "Server configuration:";
+ Name: startservice; Description: "&Start or restart TigerVNC service"; GroupDescription: "Server configuration:";
+ 
+ [Run]
 -- 
 2.27.0.windows.1
-
 ```
 
 ## Create a build directory in the tigervnc repo
