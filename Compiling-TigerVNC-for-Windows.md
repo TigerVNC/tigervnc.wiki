@@ -18,6 +18,8 @@ MSYS2 is a self proclaimed "software distro and building platform for Windows". 
 
 `pacman -S mingw-w64-x86_64-make`
 
+`pacman -S mingw-w64-x86_64-pixman`
+
 ## Clone the TigerVNC project
 
 `git clone https://github.com/TigerVNC/tigervnc.git`
