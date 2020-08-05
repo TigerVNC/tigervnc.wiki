@@ -58,4 +58,4 @@ External Certificate Authorities issue certificates for public domain names but 
 
  1. If your public website is `example.com`, rename your local network to something like `local.example.com`
  2. Obtain a certificate for `local.example.com`
- 3. When you want to connect to `computer1` on your network, type the hostname as computer1.local.example.com
+ 3. When you want to connect to `computer1` on your network, type the hostname as `computer1.local.example.com`
