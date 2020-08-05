@@ -53,5 +53,9 @@ On the remote (client) computer:
  6. Type the password and choose **OK**
  7. On the computer with TigerVNC server you may have to choose **Accept** within 10 seconds. You can change this setting if needed.
  
-### Why not use an external Certificate Authority (like Let's Encrypt)?
-External Certificate Authorities issue certificates for public domain names but not local network IP addresses.
+### Use an external Certificate Authority (like Let's Encrypt)?
+External Certificate Authorities issue certificates for public domain names but not local network IP addresses. As a result you need to purchase a domain name (or use an existing domain you already own). The basic setup would be something like the following. 
+
+ 1. If your public website is `example.com`, rename your local network to something like `local.example.com`
+ 2. Obtain a certificate for `local.example.com`
+ 3. When you want to connect to `computer1` on your network, type the hostname as computer1.local.example.com
