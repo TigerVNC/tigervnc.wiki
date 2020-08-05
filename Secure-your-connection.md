@@ -33,7 +33,7 @@ On the computer with the TigerVNC server:
 ### Manage the certificates
 The private key should remain private to your computer. If you have syncing services (such as OneDrive, Dropbox, etc.), consider moving "vnc-server-private.pem" to a location that isn't synced or backed up. If you ever loose the private key, just create a new certificate and private key. 
 
-The certificate you created expires in 365 days, so a year from now, you'll need to go through these steps again and create a new certificate.
+The certificate you created expires in 365 days. A year from now, you will need to go through these steps again and create a new certificate.
 
 ### Use the certificate with TigerVNC
 On the computer with TigerVNC server:
