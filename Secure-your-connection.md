@@ -12,7 +12,7 @@ External Certificate Authorities issue certificates for public domain names but 
 
  1. If your public website is `example.com`, rename your local network to something like `local.example.com`
  2. Obtain a certificate for `computer1.local.example.com`. Assuming computer1 is not available to the public internet, you need to use a DNS-01 challenge. (If you are using Let's Encrypt, see https://letsencrypt.org/docs/challenge-types/#dns-01-challenge)
- 3. When you want to connect to `computer1` on your network, type the hostname as `computer1.local.example.com`
+ 3. When you want to connect to computer1 on your network, type the hostname as `computer1.local.example.com`
 
 Note: External Certificate Authorities have certificate transparency requirements that post the details of every certificate publicly. So don't name your computers after any secret company projects.
 
