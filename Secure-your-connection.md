@@ -65,5 +65,5 @@ On the remote (client) computer:
  3. Choose **Options...**
  4. Choose the **Security** tab
  5. Under **Path to X509 CA certificate** type the name of the your public key file you just copied (e.g. "vnc-server.pem"). If you are on Windows, this file needs to be located in the same folder as the viewer. Note: If you really want it in a different folder, you can use Linux-style path names, except the path name can't include spaces (and quotes around the path name don't work either).
- 6. Type the password and choose **OK**
+ 6. Type the password and choose **OK**. If you get any error messages at this point, read them carefully. If you skip over any error messages, you may bypass all the security guarantees of using certificates. 
  7. On the computer with TigerVNC server you may have to choose **Accept** within 10 seconds. You can change this setting if needed.
