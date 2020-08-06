@@ -5,7 +5,7 @@ Certificates allow two important security functions.
  * Certificates prove the identity of the computer you are viewing (the one with the TigerVNC server).
  * Certificates keep private the contents of the communication between you and the remote computer. 
 
-When it comes to obtaining a certificate, you can obtain one through an External Certificate Authority if you own a domain name, or create a self-signed certificate. 
+When it comes to obtaining a certificate, you can use an External Certificate Authority if you own a domain name, or create a self-signed certificate. 
 
 ### Certificate from an External Certificate Authority
 External Certificate Authorities issue certificates for public domain names but not local network IP addresses. As a result you need to own a domain name (like `example.com`). The basic setup would be something like the following. 
