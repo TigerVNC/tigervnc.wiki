@@ -8,7 +8,7 @@ Certificates allow two important security functions.
 When it comes to obtaining a certificate, you can obtain one through an External Certificate Authority if you own a domain name, or create a self-signed certificate. 
 
 ### Certificate from an External Certificate Authority (like Let's Encrypt)
-External Certificate Authorities issue certificates for public domain names but not local network IP addresses. As a result you need to purchase a domain name (or use an existing domain you already own). The basic setup would be something like the following. 
+External Certificate Authorities issue certificates for public domain names but not local network IP addresses. As a result you need to own a domain name (like `example.com`). The basic setup would be something like the following. 
 
  1. If your public website is `example.com`, rename your local network to something like `local.example.com`
  2. Obtain a certificate for `computer1.local.example.com`. Assuming computer1 is not available to the public internet, you need to use a DNS-01 challenge. (If you are using Let's Encrypt, see https://letsencrypt.org/docs/challenge-types/#dns-01-challenge)
