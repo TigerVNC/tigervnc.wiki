@@ -5,7 +5,22 @@ Certificates allow two important security functions.
  * Certificates prove the identity of the computer you are viewing (the one with the TigerVNC server).
  * Certificates keep private the contents of the communication between you and the remote computer. 
 
-### Create a certificate
+When it comes to obtaining a certificate, you can obtain one through an External Certificate Authority if you own a domain name, or create a self-signed certificate. 
+
+### Certificate from External Certificate Authority (like Let's Encrypt)
+External Certificate Authorities issue certificates for public domain names but not local network IP addresses. As a result you need to purchase a domain name (or use an existing domain you already own). The basic setup would be something like the following. 
+
+ 1. If your public website is `example.com`, rename your local network to something like `local.example.com`
+ 2. Obtain a certificate for `computer1.local.example.com`. Assuming computer1 is not available to the public internet, you need to use a DNS-01 challenge. (If you are using Let's Encrypt, see https://letsencrypt.org/docs/challenge-types/#dns-01-challenge)
+ 3. When you want to connect to `computer1` on your network, type the hostname as `computer1.local.example.com`
+
+Note: External Certificate Authorities have certificate transparency requirements that post the details of every certificate publicly. So don't name your computers after any secret company projects.
+
+Once you obtain your certificate, see [Use the certificate with TigerVNC](#Use-the-certificate-with-TigerVNC)
+
+### Create a self-signed certificate
+If you do not own a domain name, or prefer not to use an external certificate authority, you can create a self-signed certificate.
+
 Creating a certificate differs a little depending on whether you are on Windows or Linux. Jump to the heading that matches your system. 
 
 #### Windows
@@ -52,10 +67,3 @@ On the remote (client) computer:
  5. Under **Path to X509 CA certificate** type the name of the your public key file you just copied (e.g. "vnc-server.pem"). If you are on Windows, this file needs to be located in the same folder as the viewer. Note: If you really want it in a different folder, you can use Linux-style path names, except the path name can't include spaces (and quotes around the path name don't work either).
  6. Type the password and choose **OK**
  7. On the computer with TigerVNC server you may have to choose **Accept** within 10 seconds. You can change this setting if needed.
- 
-### Use an external Certificate Authority (like Let's Encrypt)?
-External Certificate Authorities issue certificates for public domain names but not local network IP addresses. As a result you need to purchase a domain name (or use an existing domain you already own). The basic setup would be something like the following. 
-
- 1. If your public website is `example.com`, rename your local network to something like `local.example.com`
- 2. Obtain a certificate for `local.example.com`
- 3. When you want to connect to `computer1` on your network, type the hostname as `computer1.local.example.com`
