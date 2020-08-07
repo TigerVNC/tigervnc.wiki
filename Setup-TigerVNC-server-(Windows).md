@@ -10,7 +10,7 @@ Before installing TigerVNC server, check you are on a private network at home (n
  1. Download and install TigerVNC server using the default settings. (As of 26 Mar 2020 you need to download and install the nightly build from http://tigervnc.bphinz.com/nightly/ )
  2. Restart your computer.
  3. In the task bar (bottom right), choose the up arrow to show more task icons, then right click on the TigerVNC icon and choose **Options**
- 4. Under Authentication choose **Configure** and type a password.
+ 4. Under Authentication choose **Configure** and type a password. Important: VNC only accepts the first eight characters of the password, so make sure you have a good mix of uppercase, lowercase, numbers, and symbols in those eight characters. No extended characters are permitted.
  5. Choose **OK** to close the password window and **OK** to close the Server Properties window. 
 
 ## Firewall setup
