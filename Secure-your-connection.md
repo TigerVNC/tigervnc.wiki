@@ -28,7 +28,7 @@ Unfortunately TigerVNC doesn't understand [Windows-style certificates](https://d
 
 On the computer with the TigerVNC server:
  1. Find out the local IP address of the computer running the TigerVNC server. See [LifeHacker's instructions](https://lifehacker.com/how-to-find-your-local-and-external-ip-address-5833108).
- 2. Visit https://bintray.com/vszakats/generic/openssl (Of the binaries [suggested by OpenSSL](https://wiki.openssl.org/index.php/Binaries), this is the simplest to run.)
+ 2. Visit http://wiki.overbyte.eu/wiki/index.php/ICS_Download#Download_OpenSSL_Binaries_.28required_for_SSL-enabled_components.29 (Of the binaries [suggested by OpenSSL](https://wiki.openssl.org/index.php/Binaries), this is the simplest to run.)
  3. Choose the latest .zip download that matches your computer system (probably the one ending "win64-mingw.zip") 
  4. Uncompress the zip file.
  5. Go to the uncompress folder and double click **openssl.exe**.
