@@ -1,5 +1,7 @@
 ### Menu 
 F8 provides access to a menu.
+### Minimize
+F8 -> Z
 ### Fullscreen
 F8 => SHIFT + V
 ### Options
