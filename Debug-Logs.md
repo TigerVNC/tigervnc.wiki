@@ -34,6 +34,10 @@ Logging is sent to stderr so a pipe is needed to store the output. E.g.:
 
     $ x0vncserver -Log *:stderr:100 > tigervnc-x0vncserver.log
 
+### systemctl
+
+When started via `systemctl` (for example on CentOS), logs go to `/var/log/messages`.
+
 # Windows
 
 ## Client
