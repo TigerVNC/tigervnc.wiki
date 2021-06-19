@@ -10,6 +10,10 @@ Simply add `-Log *:stderr:100` to the `vncviewer` command line and it will outpu
 
 You can also specify `-Log *:file:100` and you'll get a log as `/tmp/vncviewer.log` instead.
 
+Note that when you use the `-Log` command line option, vncviewer will display a semi-transparent debug graph in the lower right corner of the client window.  This graph shows connection throughput information including input/output bit rate, pixel throughput rate and so on.  This graph is painted atop the content of the client window and may obscure it.  You may disable this graph by omitting the `-Log` option.
+
+Presently there does not seem to be a way to separately enable/disable logging and display of the connection throughput diagnosis graph.  [This issue provides more information.](https://github.com/TigerVNC/tigervnc/issues/1279)
+
 ## Server
 
 There are multiple ways to start the server on Linux, and they will produce a log file in different places.
