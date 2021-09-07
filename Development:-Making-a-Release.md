@@ -74,7 +74,7 @@ Quick guide to how we make releases.
 
  1. Create a build (only Brian can do this right now)
 
- 1. Create a release entry on bintray.com. Use the `beta` folder.
+ 1. Create a release entry on SourceForge. Use the `beta` folder.
 
  1. Fill out the GitHub release using this template as a base:
     ```markdown
@@ -87,7 +87,7 @@ Quick guide to how we make releases.
 
     Binaries are available from bintray:
 
-    https://bintray.com/tigervnc/beta/tigervnc/1.2beta
+    https://sourceforge.net/projects/tigervnc/files/beta/1.2beta/
 
     Regards
     The TigerVNC Developers
@@ -110,7 +110,7 @@ This follows the same steps as the beta, except for these changes:
     $ groff -mandoc -Thtml -P-l Xvnc.man > Xvnc.html
     ```
 
- * Use the `stable` folder on bintray.com.
+ * Use the `stable` folder on SourceForge.
 
 # Bug fix releases
 
