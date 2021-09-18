@@ -1,8 +1,8 @@
 To get autostart for `x0vncserver`, you need to prepare a start script and a systemd unit.
 
 ### Script "x0vnc.sh"
-
-```
+Create a file with path `/usr/local/bin/x0vnc.sh`.
+```bash
 #! /bin/bash
 
 # Export an environment variable of the display manager
