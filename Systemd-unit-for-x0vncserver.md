@@ -1,7 +1,8 @@
 To get autostart for `x0vncserver`, you need to prepare a start script and a systemd unit.
 
-### Script "x0vnc.sh"
+### Start script
 Create a file with path `/usr/local/bin/x0vnc.sh`.
+
 ```bash
 #! /bin/bash
 
@@ -15,7 +16,7 @@ export XAUTHORITY="/var/run/lightdm/root/:0"
 exit 0
 ```
 
-### Systemd service unit "x0vncserver.service"
+### Systemd service unit
 Create a file with path `/etc/systemd/system/x0vncserver.service`.
 
 ```ini
@@ -44,12 +45,15 @@ WantedBy=multi-user.target
 ```
 
 ### Check out work of script
-```
-sudo chmod u+x /usr/local/bin/x0vnc.sh
-sudo /usr/local/bin/x0vnc.sh
-```
-Try to connect via VNC. No password is required.
+Give permissions for an execution
 
+`sudo chmod u+x /usr/local/bin/x0vnc.sh`
+
+Launch the script
+
+`sudo /usr/local/bin/x0vnc.sh`
+
+Try to connect via VNC. No password is required.
 
 ### Check out work of systemd unit
 ```
