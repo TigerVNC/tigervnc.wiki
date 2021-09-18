@@ -15,9 +15,10 @@ export XAUTHORITY="/var/run/lightdm/root/:0"
 exit 0
 ```
 
-### Systemd serivce unit "x0vncserver.service"
+### Systemd service unit "x0vncserver.service"
+Create a file with path `/etc/systemd/system/x0vncserver.service`.
 
-```
+```ini
 [Unit]
 Description=Remote desktop service (VNC) for :0 display
 
