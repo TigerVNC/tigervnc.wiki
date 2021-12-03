@@ -6,10 +6,10 @@ Create a file with path `/usr/local/bin/x0vnc.sh`.
 ```bash
 #! /bin/bash
 
-# Export environment variable for display manager
+# Export an environment variable of the Display Manager
 export XAUTHORITY="/var/run/lightdm/root/:0"
 
-# Start VNC server for :0 in background
+# Start VNC server for :0 display in background
 ## Set path to binary file
 VNC_BIN=/usr/bin/x0vncserver
 
@@ -27,7 +27,7 @@ else
 	$VNC_BIN $PARAMS
 fi
 
-# Provide clean exit code
+# Provide clean exit code for the service
 exit 0
 ```
 
