@@ -48,12 +48,15 @@ After=display-manager.service
 [Service]
 Type=forking
 
+# Set environment
+Environment=HOME=/root
+
 # Start command
 ExecStart=/usr/local/bin/x0vnc.sh
 
-# Restart service after session log out
+# Restart after session log out
 Restart=on-failure
-RestartSec=10
+RestartSec=5
 
 [Install]
 WantedBy=multi-user.target
