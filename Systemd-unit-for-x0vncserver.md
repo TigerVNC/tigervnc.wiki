@@ -6,13 +6,28 @@ Create a file with path `/usr/local/bin/x0vnc.sh`.
 ```bash
 #! /bin/bash
 
-# Export an environment variable of the display manager
+# Export environment variable for display manager
 export XAUTHORITY="/var/run/lightdm/root/:0"
 
-# Start the VNC server for :0 display in background
-(/usr/bin/x0vncserver -display :0 -SecurityTypes None) &
+# Start VNC server for :0 in background
+## Set path to binary file
+VNC_BIN=/usr/bin/x0vncserver
 
-# Provide clean exit code for the service
+## Set parameters
+PARAMS="-display :0 -SecurityTypes None"
+if [[ -f /etc/vnc.conf ]];
+then
+	## Launch VNC server
+	($VNC_BIN $PARAMS) &
+else
+	## Add parameters
+	PARAMS+=" --I-KNOW-THIS-IS-INSECURE"
+	
+	## Launch VNC server
+	$VNC_BIN $PARAMS
+fi
+
+# Provide clean exit code
 exit 0
 ```
 
