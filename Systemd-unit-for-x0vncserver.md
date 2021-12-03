@@ -54,7 +54,7 @@ Environment=HOME=/root
 # Start command
 ExecStart=/usr/local/bin/x0vnc.sh
 
-# Restart after session log out
+# Restart service after session log out
 Restart=on-failure
 RestartSec=5
 
