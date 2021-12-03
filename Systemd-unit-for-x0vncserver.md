@@ -65,7 +65,7 @@ WantedBy=multi-user.target
 ### Check out work of script
 Give permissions for an execution
 
-`sudo chmod u+x /usr/local/bin/x0vnc.sh`
+`sudo chmod +x /usr/local/bin/x0vnc.sh`
 
 Launch the script
 
