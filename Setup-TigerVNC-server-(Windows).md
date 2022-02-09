@@ -15,10 +15,10 @@ Before installing TigerVNC server, check you are on a private network at home (n
 
 ## Firewall setup
 The following instructions are for Windows built-in firewall. Adapt if you are using a 3rd-party firewall.
- 1. From the **Start menu** type and choose **Firewall and network protection**
+ 1. From the **Start menu** type and choose **Firewall & network protection**
  2. Choose **Allow an app through firewall**
  3. Choose **Change settings**
- 4. Choose **Add an app**
+ 4. Choose **Allow another app**
  5. Choose **Browse...**
  6. Browse to `C:\Program Files\TigerVNC\winvnc4.exe`
  7. Choose **Add**
