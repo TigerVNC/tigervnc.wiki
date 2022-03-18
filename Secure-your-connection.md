@@ -45,6 +45,8 @@ On the computer with the TigerVNC server:
  4. Create a self-signed certificate. Type the following (replace both instances of "192.168.1.5" with the local IP address you found in step 1 above)
     `openssl req -x509 -newkey rsa -days 365 -nodes -config openssl.cnf -keyout vnc-server-private.pem -out vnc-server.pem -subj '/CN=192.168.1.5' -addext "subjectAltName=IP:192.168.1.5"`
 
+On Ubuntu (and related distros), you may also need to change the path to `openssl.cnf` to `/usr/lib/ssl/openssl.cnf`
+
 ### Manage the certificates
 The private key should remain private to your computer. If you have syncing services (such as OneDrive, Dropbox, etc.), consider moving "vnc-server-private.pem" to a location that isn't synced or backed up. If you ever loose the private key, just create a new certificate and private key. 
 
