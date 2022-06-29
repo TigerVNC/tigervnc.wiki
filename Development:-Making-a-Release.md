@@ -85,9 +85,10 @@ Quick guide to how we make releases.
       - Something else
       - Something more
 
-    Binaries are available from bintray:
 
-    https://sourceforge.net/projects/tigervnc/files/beta/1.2beta/
+    Binaries are available from SourceForge:
+
+    https://sourceforge.net/projects/tigervnc/files/beta/1.2beta
 
     Regards
     The TigerVNC Developers
