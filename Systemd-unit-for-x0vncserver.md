@@ -14,21 +14,16 @@ export XAUTHORITY="/var/run/lightdm/root/:0"
 VNC_BIN=/usr/bin/x0vncserver
 
 ## Set parameters
-PARAMS="-display :0 -SecurityTypes None"
-if [[ -f /etc/vnc.conf ]];
-then
-	## Launch VNC server
-	($VNC_BIN $PARAMS) &
-else
-	## Add parameters
-	PARAMS+=" --I-KNOW-THIS-IS-INSECURE"
-	
-	## Launch VNC server
-	$VNC_BIN $PARAMS
-fi
+## WARNING: This use of SecurityTypes is insecure.
+            Anyone can connect to the VNC server without any authentication.
+PARAMS="-display :0 -fg -SecurityTypes None"
 
-# Provide clean exit code for the service
-exit 0
+## Launch VNC server
+($VNC_BIN $PARAMS)
+
+# Provide dirty exit code so that systemd
+# will restart the server when a user logs out
+exit 1
 ```
 
 ### Systemd service unit
@@ -56,7 +51,7 @@ ExecStart=/usr/local/bin/x0vnc.sh
 
 # Restart service after session log out
 Restart=on-failure
-RestartSec=5
+RestartSec=500ms
 
 [Install]
 WantedBy=multi-user.target
