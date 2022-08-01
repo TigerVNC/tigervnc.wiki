@@ -15,7 +15,7 @@ VNC_BIN=/usr/bin/x0vncserver
 
 ## Set parameters
 ## WARNING: This use of SecurityTypes is insecure.
-            Anyone can connect to the VNC server without any authentication.
+##          Anyone can connect to the VNC server without any authentication.
 PARAMS="-display :0 -fg -SecurityTypes None"
 
 ## Launch VNC server
