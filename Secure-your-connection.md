@@ -16,7 +16,7 @@ External Certificate Authorities issue certificates for public domain names but 
 
 Note: External Certificate Authorities have certificate transparency requirements that post the details of every certificate publicly. So don't name your computers after any secret company projects.
 
-Once you obtain your certificate, see [Use the certificate with TigerVNC](#Use-the-certificate-with-TigerVNC)
+Once you obtain your certificate, see [Use the certificate with TigerVNC](#use-the-certificate-with-tigervnc)
 
 ### Create a self-signed certificate
 If you do not own a domain name, or prefer not to use an external certificate authority, you can create a self-signed certificate.
