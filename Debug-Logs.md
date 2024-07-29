@@ -20,7 +20,9 @@ There are multiple ways to start the server on Linux, and they will produce a lo
 
 ### vncserver
 
-The log file is stored as `~/.vnc/<host>:<display>.log`. Extra logging can be enabled by adding the arguments `-Log *:stderr:100`.
+The log file is stored as `~/.local/state/tigervnc/<host>:<display>.log`¹. Extra logging can be enabled by adding the arguments `-Log *:stderr:100`.
+
+¹ `~/.vnc/<host>:<display>.log` if you have an older setup
 
 ### Xvnc
 
