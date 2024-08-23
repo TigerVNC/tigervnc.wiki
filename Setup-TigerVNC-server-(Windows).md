@@ -1,12 +1,7 @@
-**DISCLAIMER:** The Windows server (WinVNC) is _not_ officially supported [since September 2020](https://github.com/TigerVNC/tigervnc/releases/tag/v1.11.0).
-
 ## Recommended version
+**DISCLAIMER:** TigerVNC _dropped_ official support for the Windows server (WinVNC) [in September 2020](https://github.com/TigerVNC/tigervnc/releases/tag/v1.11.0). However, as of August 2024, [version 1.14.0](https://github.com/TigerVNC/tigervnc/releases/tag/v1.14.0) works reliably.
 
-As of June 2022, [version 1.12.0](https://github.com/TigerVNC/tigervnc/releases/tag/v1.12.0) works reliably.
-
-Be advised that [nightly builds](http://tigervnc.bphinz.com/nightly/) may be buggy and unreliable.
-
-(Also be aware that WinVNC settings are stored in the Windows registry.)
+(Note: WinVNC stores settings in the Windows registry.)
 
 ## Private network
 Before installing TigerVNC server, check you are on a private network at home (not a public network). Then check that your computer knows that you are on a private network (steps below). 
