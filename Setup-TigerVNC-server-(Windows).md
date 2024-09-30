@@ -25,7 +25,7 @@ The following instructions are for Windows built-in firewall. Adapt if you are u
  3. Choose **Change settings**
  4. Choose **Allow another app**
  5. Choose **Browse...**
- 6. Browse to `C:\Program Files\TigerVNC\winvnc4.exe`
+ 6. Browse to `C:\Program Files\TigerVNC Server\winvnc4.exe` (some previous versions saved under `C:\Program Files\TigerVNC\winvnc4.exe`)
  7. Choose **Add**
  8. Choose **OK**
  
