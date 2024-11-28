@@ -115,4 +115,65 @@ This follows the same steps as the beta, except for these changes:
 
 # Bug fix releases
 
-Do exactly the same as the initial release.
+No beta is done for bug fix releases, and commits should be added to the already existing release branch (e.g. 1.14-branch when creating bug fix release 1.14.1). See instructions below:
+
+ 1. Check out the release branch:
+    ```sh
+    $ git checkout 1.14-branch
+    ```
+ 1. Cherry-pick the commits that should be included in the new release. Remember to use `git cherry-pick -x` to get a reference to the original commit.
+    * A tip is to push a small number of commits at a time, to simplify troubleshooting if the GitHub checks do not pass.
+
+ 1. Update the version number in these files:
+    - `CMakeLists.txt`
+    - `java/CMakeLists.txt`
+    - `unix/xserver/hw/vnc/xvnc.c`
+
+ 1. Commit the version change:
+    ```sh
+    $ git commit -m "TigerVNC 1.14.1" \
+    CMakeLists.txt java/CMakeLists.txt unix/xserver/hw/vnc/xvnc.c
+    ```
+
+ 1. Tag the beta:
+    ```sh
+    $ git tag -a -m "TigerVNC 1.14.1" v1.14.1 1.14-branch
+    ```
+
+ 1. Push everything to GitHub:
+    ```sh
+    $ git push --dry-run git@github.com:TigerVNC/tigervnc.git v1.14.1 1.14-branch
+    
+    (check that everything looks sane)
+    
+    $ git push git@github.com:TigerVNC/tigervnc.git v1.14.1 1.14-branch
+    ```
+
+ 1. Create a build (only Brian can do this right now)
+
+ 1. Create a release entry on SourceForge. Use the `stable` folder.
+
+ 1. Update the HTML version of the man pages on the main web page. You can generate them using groff:
+    ```sh
+    $ groff -mandoc -Thtml -P-l Xvnc.man > Xvnc.html
+    ```
+
+ 1. Fill out the GitHub release using this template as a base:
+    ```markdown
+    The bugfix release TigerVNC 1.14.1 is now available. This release fixes a number
+    of regressions, the most prominent being:
+
+      - Something
+      - Something else
+      - Something more
+
+
+    Binaries are available from SourceForge:
+
+    https://sourceforge.net/projects/tigervnc/files/stable/1.14.1
+
+    Regards
+    The TigerVNC Developers
+    ```
+
+ 1. Use the same template as above and send an announcement to the `tigervnc-announce` mailing list.
