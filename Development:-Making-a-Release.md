@@ -76,6 +76,10 @@ Quick guide to how we make releases.
 
  1. Create a release entry on SourceForge. Use the `beta` folder.
 
+ 1. Upload all the built files.
+
+ 1. Grab `README.rst` from a previous release and upload an adjusted version for this new release.
+
  1. Fill out the GitHub release using this template as a base:
     ```markdown
     A beta of TigerVNC 1.2.0 is now available. Lots of changes have been made since
@@ -152,6 +156,10 @@ No beta is done for bug fix releases, and commits should be added to the already
  1. Create a build (only Brian can do this right now)
 
  1. Create a release entry on SourceForge. Use the `stable` folder.
+
+ 1. Upload all the built files.
+
+ 1. Grab `README.rst` from a previous release and upload an adjusted version for this new release.
 
  1. Update the HTML version of the man pages on the main web page. You can generate them using groff:
     ```sh
