@@ -126,6 +126,8 @@ This follows the same steps as the beta, except for these changes:
 
  * Use the `stable` folder on SourceForge.
 
+ * Mark the binaries as the default downloads for each platform
+
 # Bug fix releases
 
 No beta is done for bug fix releases, and commits should be added to the already existing release branch (e.g. 1.14-branch when creating bug fix release 1.14.1). See instructions below:
