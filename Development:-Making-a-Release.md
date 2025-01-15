@@ -5,6 +5,15 @@ Quick guide to how we make releases.
  1. Update the translation template file:
     ```sh
     $ make translations_update
+    ```
+
+ 1. Go through the changes, and see if there is anything that looks strange, or should be adjusted:
+    ```sh
+    $ git diff -I '^#' po/tigervnc.pot
+    ```
+
+ 1. Commit the new template file:
+    ```sh
     $ git commit -m "Update translation template file" po/tigervnc.pot
     ```
 
