@@ -20,9 +20,15 @@ There are multiple ways to start the server on Linux, and they will produce a lo
 
 ### vncserver
 
-The log file is stored as `~/.local/state/tigervnc/<host>:<display>.log`¹. Extra logging can be enabled by adding the arguments `-Log *:stderr:100`.
+The log file is stored as `~/.local/state/tigervnc/<host>:<display>.log`¹. Extra logging can be enabled by adding the following parameter to `/etc/tigervnc/vncserver-config-defaults` or `~/.config/tigervnc/config`²:
+
+```
+Log=*:stderr:100
+```
 
 ¹ `~/.vnc/<host>:<display>.log` if you have an older setup
+
+² `~/.vnc/config` if you have an older setup.
 
 ### Xvnc
 
@@ -40,9 +46,11 @@ Logging is sent to stderr so a pipe is needed to store the output. E.g.:
 
     $ x0vncserver -Log *:stderr:100 > tigervnc-x0vncserver.log
 
-### systemctl
+### w0vncserver
 
-When started via `systemctl` (for example on CentOS), logs go to `/var/log/messages`.
+Logging is sent to stderr so a pipe is needed to store the output. E.g.:
+
+    $ w0vncserver -Log *:stderr:100 > tigervnc-w0vncserver.log
 
 # Windows
 
@@ -52,16 +60,22 @@ Add the arguments `-Log *:file:100` and you'll get a log file as `C:\temp\vncvie
 
 ## Server
 
-Add the arguments `-Log *:file:100` and you'll get a log file as `C:\temp\WinVNC4.log`. Note that you have to create `c:\temp` before you start the server.
+For user mode, add the arguments `-Log *:file:100` and you'll get a log file as `C:\temp\WinVNC4.log`. Note that you have to create `c:\temp` before you start the server.
 
-You can also add the arguments `-Log *:EventLog:100` and you'll get the log messages in Windows normal Event Viewer.
+In service mode, you instead need to set the `Log` value in `HKEY_LOCAL_MACHINE\Software\TigerVNC\WinVNC4` in the registry.
+
+You can also set the logging to `*:EventLog:100` and you'll get the log messages in Windows normal Event Viewer.
 
 # OS X
 
 The easiest way is to redirect logging to the file `/tmp/vncviewer.log` using:
 
-    $ open -a "TigerVNC Viewer 1.7.0" --args -Log *:file:100
+```console
+$ open -a TigerVNC --args -Log *:file:100
+```
 
 If TigerVNC is not installed in Applications then you need to specify the path to the app bundle:
 
-    $ open "/some/path/TigerVNC Viewer 1.7.0.app" --args -Log *:file:100
+```console
+$ open /some/path/TigerVNC --args -Log *:file:100
+```
