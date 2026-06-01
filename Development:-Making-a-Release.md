@@ -115,6 +115,8 @@ Quick guide to how we make releases.
 
 This follows the same steps as the beta, except for these changes:
 
+ * Update `vncviewer/org.tigervnc.vncviewer.metainfo.xml.in` with the new release **before tagging**
+
  * Don't inform the translation project about the new release.
 
  * Use the simple "TigerVNC 1.2.0" as the version commit and tag message.
