@@ -107,6 +107,8 @@ Quick guide to how we make releases.
     The TigerVNC Developers
     ```
 
+    ⚠️ Security issues should probably not be included in the beta announcement
+
  1. Use the same template as above and send an annoucement to the `tigervnc-announce` mailing list.
 
  1. Inform the translation project that a new release needs translation.
@@ -129,6 +131,10 @@ This follows the same steps as the beta, except for these changes:
  * Use the `stable` folder on SourceForge.
 
  * Mark the binaries as the default downloads for each platform
+
+ * Include any security fixes in the release announcement
+
+ * Publish any pending draft [security advisories](https://github.com/TigerVNC/tigervnc/security/advisories)
 
 # Bug fix releases
 
