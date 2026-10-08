@@ -56,7 +56,7 @@ Logging is sent to stderr so a pipe is needed to store the output. E.g.:
 
 ## Client
 
-Add the arguments `-Log *:file:100` and you'll get a log file as `C:\temp\vncviewer.log`. Note that you have to create `c:\temp` before you start the viewer.
+Add the arguments `-Log *:file:100` and you'll get a log file as `vncviewer.log`. The client will try to put it in one of the directories `%TMP%`, `%TEMP%`, `%USERPROFILE%`, or `c:\temp`, in that order. Usually this means `C:\Users\<username>\AppData\Local\Temp`.
 
 ## Server
 
